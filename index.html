@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="image/favicon web.png">
+  <title>RM. Linggarsari Ciamis</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --green: #2d7a4f;
+      --green-light: #3da668;
+      --green-pale: #e8f5ee;
+      --green-dark: #1b4f34;
+      --gold: #d4a017;
+      --white: #ffffff;
+      --gray: #f7f9f8;
+      --text: #1e2922;
+      --text-muted: #5a7060;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--green-pale);
+      box-shadow: 0 2px 20px rgba(45, 122, 79, 0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--green);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .logo-text .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .logo-text .sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 14px;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-cta {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 25px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--green-dark);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #f0faf4 0%, #ffffff 55%, #e8f5ee 100%);
+      padding-top: 68px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -150px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 122, 79, 0.07) 0%, transparent 70%);
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 5%;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-left {
+      flex: 1;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-pale);
+      color: var(--green);
+      border: 1.5px solid rgba(45, 122, 79, 0.2);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.15;
+      color: var(--green-dark);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 460px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(45, 122, 79, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--green);
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--green);
+      transition: all .2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--green-pale);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 44px;
+    }
+
+    .stat .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .stat .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hero-right {
+      flex: 0 0 420px;
+      z-index: 1;
+    }
+
+    .hero-card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 60px rgba(45, 122, 79, 0.12);
+      border: 1.5px solid rgba(45, 122, 79, 0.1);
+    }
+
+    .hero-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--green-dark);
+      margin-bottom: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .info-icon {
+      font-size: 18px;
+      width: 38px;
+      height: 38px;
+      background: var(--green-pale);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .info-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e6f7ed;
+      color: #2d7a4f;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 16px;
+      transition: all .3s;
+    }
+
+    .open-badge.tutup {
+      background: #fdecea;
+      color: #c0392b;
+    }
+
+    .open-dot {
+      width: 8px;
+      height: 8px;
+      background: #2d7a4f;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+      transition: background .3s;
+    }
+
+    .open-badge.tutup .open-dot {
+      background: #c0392b;
+      animation: none;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(1.3)
+      }
+    }
+
+    /* SECTION */
+    section {
+      padding: 80px 5%;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--green-dark);
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--gray);
+    }
+
+    .about-inner {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-left,
+    .about-right {
+      flex: 1;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .acard {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(45, 122, 79, 0.1);
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .acard:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(45, 122, 79, 0.1);
+    }
+
+    .acard .icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .acard h4 {
+      font-size: 14px;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .acard p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .about-img-wrap {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      height: 380px;
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s;
+    }
+
+    .about-img-wrap:hover img {
+      transform: scale(1.04);
+    }
+
+    .about-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(27, 79, 52, 0.85) 0%, rgba(0, 0, 0, 0.1) 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      color: white;
+    }
+
+    .about-img-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+    }
+
+    .about-img-overlay p {
+      opacity: .85;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+
+    /* EDIT HINT BANNER */
+
+    /* MENU */
+    .menu {
+      background: white;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .tab-btn {
+      padding: 9px 22px;
+      border-radius: 25px;
+      border: 2px solid var(--green);
+      background: white;
+      color: var(--green);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* MENU CARD */
+    .menu-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(45, 122, 79, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(45, 122, 79, 0.13);
+    }
+
+    /* IMAGE WRAP — click to change */
+    .menu-img-wrap {
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      background: var(--green-pale);
+    }
+
+    .menu-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s;
+    }
+
+    .menu-card:hover .menu-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--gold);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .menu-body {
+      padding: 18px;
+    }
+
+    .menu-body h4 {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .menu-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .order-btn {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .order-btn:hover {
+      background: var(--green-dark);
+    }
+
+    /* TOAST */
+
+    /* ORDER */
+    .order-section {
+      background: var(--green-dark);
+      color: white;
+    }
+
+    .order-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .order-section .section-label {
+      color: #8ed4ae;
+    }
+
+    .order-section .section-title {
+      color: white;
+    }
+
+    .order-section .section-desc {
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0 auto 40px;
+    }
+
+    .order-form {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      padding: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      color: white;
+      transition: border-color .2s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green-light);
+    }
+
+    .form-group select option {
+      background: var(--green-dark);
+      color: white;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .order-submit {
+      width: 100%;
+      background: #25d366;
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background .2s, transform .15s;
+      margin-top: 8px;
+    }
+
+    .order-submit:hover {
+      background: #1ebe5d;
+      transform: translateY(-1px);
+    }
+
+    /* GALLERY */
+    .gallery {
+      background: var(--gray);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 1000px;
+      margin: 32px auto 0;
+    }
+
+    .gal-item {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: var(--green-pale);
+    }
+
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s;
+    }
+
+    .gal-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gal-item.big {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: white;
+    }
+
+    .contact-inner {
+      display: flex;
+      gap: 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-left,
+    .contact-right {
+      flex: 1;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .c-card {
+      background: var(--gray);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1.5px solid rgba(45, 122, 79, 0.08);
+      transition: border-color .2s, box-shadow .2s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .c-card:hover {
+      border-color: var(--green);
+      box-shadow: 0 4px 16px rgba(45, 122, 79, 0.1);
+    }
+
+    .c-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .c-info .c-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .c-info .c-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .c-link {
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 280px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--green-pale), #c5e3d0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      border: 2px solid rgba(45, 122, 79, 0.1);
+      gap: 12px;
+    }
+
+    .map-btn {
+      background: var(--green);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 8px;
+      transition: background .2s;
+    }
+
+    .map-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid rgba(45, 122, 79, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all .2s;
+    }
+
+    .social-btn.wa {
+      color: #25d366;
+    }
+
+    .social-btn.ig {
+      color: #e1306c;
+    }
+
+    .social-btn:hover {
+      background: var(--green-pale);
+      border-color: var(--green);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--green-dark);
+      color: white;
+      text-align: center;
+      padding: 40px 5%;
+    }
+
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    footer .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    footer .footer-links a:hover {
+      color: var(--green-light);
+    }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin: 20px 0;
+    }
+
+    footer .copy {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* WA FLOAT */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      background: #25d366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      text-decoration: none;
+      animation: floatAnim 3s ease-in-out infinite;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes floatAnim {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-6px)
+      }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .hero-left>* {
+      animation: fadeUp .6s ease both;
+    }
+
+    .hero-badge {
+      animation-delay: .1s
+    }
+
+    .hero h1 {
+      animation-delay: .2s
+    }
+
+    .hero p {
+      animation-delay: .3s
+    }
+
+    .hero-btns {
+      animation-delay: .4s
+    }
+
+    .hero-stats {
+      animation-delay: .5s
+    }
+
+    .hero-right .hero-card {
+      animation: fadeUp .6s .6s ease both
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px) {
+      .hero-inner {
+        flex-direction: column;
+        padding: 40px 5%
+      }
+
+      .hero-right {
+        flex: unset;
+        width: 100%
+      }
+
+      .about-inner {
+        flex-direction: column
+      }
+
+      .form-row {
+        grid-template-columns: 1fr
+      }
+
+      .contact-inner {
+        flex-direction: column
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .gal-item.big {
+        grid-column: span 2
+      }
+
+      .nav-links {
+        display: none
+      }
+
+      .hero-stats {
+        gap: 20px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="logo">
+     <div class="logo-icon">
+  <img src="image/Desain tanpa judul (2).png" alt="Logo RM. Linggarsari" style="width:40px; height: 40px; object-fit:contain;">
+</div>
+      <div class="logo-text">
+        <div class="name">RM. Linggarsari</div>
+        <div class="sub">Ciamis – Sejak 1990</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#pesan">Pesan</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('pesan').scrollIntoView({behavior:'smooth'})">🛒 Pesan
+      Sekarang</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">⭐ Restoran Terbaik di Ciamis</div>
+        <h1>Cita Rasa <span>Nusantara</span><br>yang Tak Terlupakan</h1>
+        <p>Nikmati hidangan khas Sunda & Nusantara dengan bahan-bahan segar pilihan. Tersedia makan di tempat maupun
+          layanan catering untuk berbagai acara.</p>
+        <div class="hero-btns">
+          <a href="#menu" class="btn-primary">🍴 Lihat Menu</a>
+          <a href="#pesan" class="btn-secondary">📦 Pesan Catering</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="num">15+</div>
+            <div class="lbl">Tahun Berdiri</div>
+          </div>
+          <div class="stat">
+            <div class="num">50+</div>
+            <div class="lbl">Menu Pilihan</div>
+          </div>
+          <div class="stat">
+            <div class="num">5K+</div>
+            <div class="lbl">Pelanggan Puas</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-title">📍 Informasi Restoran</div>
+          <div class="info-row">
+            <div class="info-icon">📌</div>
+            <div>
+              <div class="info-label">Alamat</div>
+              <div class="info-val">Jl. RAA Sastrawinata, Kertasari, Ciamis, Jawa Barat</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">WhatsApp</div>
+              <div class="info-val">0852-2267-3200</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📸</div>
+            <div>
+              <div class="info-label">Instagram</div>
+              <div class="info-val">@linggarsaricatering</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🕗</div>
+            <div>
+              <div class="info-label">Jam Buka</div>
+              <div class="info-val">Setiap Hari: 07.00 – 21.00</div>
+            </div>
+          </div>
+          <div class="open-badge" id="statusBadge">
+            <div class="open-dot" id="statusDot"></div> <span id="statusText">Buka Sekarang</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="tentang">
+    <div class="about-inner">
+      <div class="about-left">
+        <div class="section-label">Tentang Kami</div>
+        <h2 class="section-title">Warisan Rasa dari<br>Tanah Pasundan</h2>
+        <p class="section-desc">RM. Linggarsari adalah rumah makan kebanggaan masyarakat Ciamis yang menyajikan masakan
+          Sunda & Nusantara dengan cita rasa autentik. Kami melayani parasmanan dan catering untuk berbagai acara.</p>
+        <div class="about-cards">
+          <div class="acard">
+            <div class="icon">🍚</div>
+            <h4>Parasmanan</h4>
+            <p>Berbagai lauk pilihan ala prasmanan</p>
+          </div>
+          <div class="acard">
+            <div class="icon">🎉</div>
+            <h4>Catering Acara</h4>
+            <p>Nikahan, syukuran, rapat & acara lainnya</p>
+          </div>
+          <div class="acard">
+            <div class="icon">🌿</div>
+            <h4>Bahan Segar</h4>
+            <p>Dimasak dari bahan segar setiap hari</p>
+          </div>
+          <div class="acard">
+            <div class="icon">🚗</div>
+            <h4>Antar ke Lokasi</h4>
+            <p>Catering diantar ke seluruh Ciamis</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="about-img-wrap">
+          <img id="aboutImg" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80"
+            alt="Hidangan Linggarsari">
+          <div class="about-img-overlay">
+            <h3>Masakan Sunda Terbaik</h3>
+            <p>Dimasak dengan penuh cinta & rempah pilihan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="menu-header">
+      <div class="section-label">Menu Kami</div>
+      <h2 class="section-title">Pilihan Menu Lezat</h2>
+      <p class="section-desc" style="margin:0 auto 20px;">Dari hidangan utama, lauk pauk, hingga minuman segar</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all',this)">Semua</button>
+      <button class="tab-btn" onclick="filterMenu('utama',this)">Makanan Utama</button>
+      <button class="tab-btn" onclick="filterMenu('lauk',this)">Lauk Pauk</button>
+      <button class="tab-btn" onclick="filterMenu('sayur',this)">Sayuran</button>
+      <button class="tab-btn" onclick="filterMenu('minum',this)">Minuman</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <!-- 1. Nasi Putih -->
+      <div class="menu-card" data-cat="utama">
+        <div class="menu-img-wrap">
+          <span class="menu-badge">Andalan</span>
+          <img id="m1" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&q=80"
+            alt="Nasi Putih + Lauk">
+        </div>
+      </div>
+      <div class="menu-body">
+        <h4>Nasi Putih + Lauk Pilihan</h4>
+        <p>Nasi pulen dengan pilihan lauk sesuai selera, disajikan dengan sambal & lalapan segar.</p>
+        <div class="menu-footer"><span class="price">Rp 20.000+</span><button class="order-btn"
+            onclick="quickOrder('Nasi Putih + Lauk Pilihan')">+ Pesan</button></div>
+      </div>
+    </div>
+
+    <!-- 2. Ayam Goreng -->
+    <div class="menu-card" data-cat="utama">
+      <div class="menu-img-wrap">
+        <span class="menu-badge">Terlaris</span>
+        <img id="m2" src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=500&q=80"
+          alt="Ayam Goreng Kampung">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Ayam Goreng Kampung</h4>
+      <p>Ayam kampung segar digoreng garing dengan bumbu rempah khas Sunda yang meresap.</p>
+      <div class="menu-footer"><span class="price">Rp 35.000</span><button class="order-btn"
+          onclick="quickOrder('Ayam Goreng Kampung')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    <!-- 3. Bebek Goreng -->
+    <div class="menu-card" data-cat="utama">
+      <div class="menu-img-wrap">
+        <img id="m3" src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500&q=80"
+          alt="Bebek Goreng Crispy">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Bebek Goreng Crispy</h4>
+      <p>Bebek pilihan digoreng hingga crispy dengan bumbu kuning harum dan gurih.</p>
+      <div class="menu-footer"><span class="price">Rp 38.000</span><button class="order-btn"
+          onclick="quickOrder('Bebek Goreng Crispy')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    <!-- 4. Ikan Mas -->
+    <div class="menu-card" data-cat="lauk">
+      <div class="menu-img-wrap">
+        <img id="m4" src="https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=500&q=80"
+          alt="Ikan Mas Goreng">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Ikan Mas Goreng</h4>
+      <p>Ikan mas segar dari Ciamis, digoreng kering dengan taburan bawang goreng renyah.</p>
+      <div class="menu-footer"><span class="price">Rp 25.000</span><button class="order-btn"
+          onclick="quickOrder('Ikan Mas Goreng')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    <!-- 5. Rendang -->
+    <div class="menu-card" data-cat="lauk">
+      <div class="menu-img-wrap">
+        <span class="menu-badge">Spesial</span>
+        <img id="m5" src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=500&q=80"
+          alt="Rendang Daging Sapi">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Rendang Daging Sapi</h4>
+      <p>Rendang autentik dimasak berjam-jam dengan santan kental dan rempah pilihan.</p>
+      <div class="menu-footer"><span class="price">Rp 45.000</span><button class="order-btn"
+          onclick="quickOrder('Rendang Daging Sapi')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    <!-- 6. Pepes Ayam -->
+    <div class="menu-card" data-cat="lauk">
+      <div class="menu-img-wrap">
+        <img id="m6" src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=500&q=80"
+          alt="Pepes Ayam Kemangi">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Pepes Ayam Kemangi</h4>
+      <p>Ayam berbumbu pepes dengan kemangi segar, dibungkus daun pisang dan dikukus sempurna.</p>
+      <div class="menu-footer"><span class="price">Rp 22.000</span><button class="order-btn"
+          onclick="quickOrder('Pepes Ayam Kemangi')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    <!-- 7. Pepes Ikan -->
+    <div class="menu-card" data-cat="lauk">
+      <div class="menu-img-wrap">
+        <img id="m7" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80"
+          alt="Pepes Ikan Tawes">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Pepes Ikan Tawes</h4>
+      <p>Ikan tawes segar dibumbui rempah pilihan, dibungkus daun pisang dan dibakar sampai matang.</p>
+      <div class="menu-footer"><span class="price">Rp 20.000</span><button class="order-btn"
+          onclick="quickOrder('Pepes Ikan Tawes')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    <!-- 8. Sayur Asem -->
+    <div class="menu-card" data-cat="sayur">
+      <div class="menu-img-wrap">
+        <img id="m8" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80" alt="Sayur Asem Sunda">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Sayur Asem Sunda</h4>
+      <p>Sayur asem khas Sunda dengan melinjo, kacang, dan jagung segar yang menyegarkan.</p>
+      <div class="menu-footer"><span class="price">Rp 12.000</span><button class="order-btn"
+          onclick="quickOrder('Sayur Asem Sunda')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    <!-- 9. Lalapan -->
+    <div class="menu-card" data-cat="sayur">
+      <div class="menu-img-wrap">
+        <img id="m9" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&q=80"
+          alt="Lalapan + Sambal">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Lalapan + Sambal Terasi</h4>
+      <p>Lalapan segar (timun, kemangi, selada) dengan sambal terasi pedas menggoda.</p>
+      <div class="menu-footer"><span class="price">Rp 8.000</span><button class="order-btn"
+          onclick="quickOrder('Lalapan + Sambal Terasi')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    <!-- 10. Tumis Kangkung -->
+    <div class="menu-card" data-cat="sayur">
+      <div class="menu-img-wrap">
+        <img id="m10" src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=500&q=80"
+          alt="Tumis Kangkung">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Tumis Kangkung</h4>
+      <p>Kangkung segar ditumis dengan bawang putih, cabai, dan sedikit terasi untuk cita rasa khas.</p>
+      <div class="menu-footer"><span class="price">Rp 12.000</span><button class="order-btn"
+          onclick="quickOrder('Tumis Kangkung')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    <!-- 11. Es Teh -->
+    <div class="menu-card" data-cat="minum">
+      <div class="menu-img-wrap">
+        <img id="m11" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80" alt="Es Teh Manis">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Es Teh Manis</h4>
+      <p>Teh tubruk pilihan dengan gula aren, segar dan menyegarkan untuk menemani makan.</p>
+      <div class="menu-footer"><span class="price">Rp 5.000</span><button class="order-btn"
+          onclick="quickOrder('Es Teh Manis')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    <!-- 12. Jus Buah -->
+    <div class="menu-card" data-cat="minum">
+      <div class="menu-img-wrap">
+        <img id="m12" src="image/jus buah.png"
+          alt="Jus Buah Segar">
+      </div>
+    </div>
+    <div class="menu-body">
+      <h4>Jus Buah Segar</h4>
+      <p>Tersedia jus alpukat, mangga, jambu, dan jeruk segar langsung dari buah pilihan.</p>
+      <div class="menu-footer"><span class="price">Rp 12.000</span><button class="order-btn"
+          onclick="quickOrder('Jus Buah Segar')">+ Pesan</button></div>
+    </div>
+    </div>
+
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="order-section" id="pesan">
+    <div class="order-inner">
+      <div class="section-label">Pesan via WhatsApp</div>
+      <h2 class="section-title">Pesan Mudah & Cepat</h2>
+      <p class="section-desc">Isi form di bawah dan pesanan Anda langsung terkirim via WhatsApp ke kami.</p>
+      <div class="order-form">
+        <div class="form-row">
+          <div class="form-group"><label>👤 Nama Lengkap</label><input type="text" id="nama"
+              placeholder="Contoh: Budi Santoso"></div>
+          <div class="form-group"><label>📞 No. WhatsApp</label><input type="text" id="nowa" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>🍽️ Jenis Pesanan</label>
+            <select id="jenisPesan">
+              <option value="">Pilih Jenis Pesanan</option>
+              <option>Makan di Tempat</option>
+              <option>Takeaway / Bungkus</option>
+              <option>Catering Acara</option>
+              <option>Delivery / Antar</option>
+            </select>
+          </div>
+          <div class="form-group"><label>👥 Jumlah Porsi</label><input type="number" id="jumlah"
+              placeholder="Contoh: 10"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group form-full"><label>📋 Detail Menu & Pesanan</label><textarea id="detailPesan"
+              placeholder="Contoh: 5 porsi ayam goreng, 3 porsi ikan mas, 10 es teh manis..."></textarea></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group form-full"><label>📍 Alamat Pengiriman (jika delivery/catering)</label><input
+              type="text" id="alamat" placeholder="Contoh: Jl. Merdeka No. 10, Ciamis"></div>
+        </div>
+        <button class="order-submit" onclick="kirimWA()"><span>📱</span> Kirim Pesanan via WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="galeri">
+    <div style="text-align:center;margin-bottom:16px;">
+      <div class="section-label">Galeri</div>
+      <h2 class="section-title">Suasana & Hidangan Kami</h2>
+    </div>
+    <div class="gallery-grid">
+
+      <div class="gal-item big">
+        <img id="g1" src="image/foto 1.jpg" alt="Galeri">
+      </div>
+
+      <div class="gal-item">
+        <img id="g2" src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400&q=80" alt="Galeri">
+      </div>
+
+      <div class="gal-item">
+        <img id="g3" src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&q=80" alt="Galeri">
+      </div>
+
+      <div class="gal-item">
+        <img id="g4" src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80" alt="Galeri">
+      </div>
+
+      <div class="gal-item">
+        <img id="g5" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80" alt="Galeri">
+      </div>
+
+      <div class="gal-item">
+        <img id="g6" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80" alt="Galeri">
+      </div>
+
+      <div class="gal-item">
+        <img id="g7" src="https://images.unsplash.com/photo-1622597467836-f3e6707e00fe?w=400&q=80" alt="Galeri">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="kontak">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <div class="section-label">Kontak & Lokasi</div>
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div class="contact-cards">
+          <div class="c-card">
+            <div class="c-icon">📌</div>
+            <div class="c-info">
+              <div class="c-label">Alamat</div>
+              <div class="c-val">Jl. RAA Sastrawinata, Kertasari, Kab. Ciamis 46213</div>
+            </div>
+          </div>
+          <a href="https://wa.me/6285222673200" target="_blank" class="c-card">
+            <div class="c-icon" style="background:#25d366;">📱</div>
+            <div class="c-info">
+              <div class="c-label">WhatsApp</div>
+              <div class="c-val">0852-2267-3200</div>
+              <div class="c-link">Chat Sekarang →</div>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/linggarsaricatering/" target="_blank" class="c-card">
+            <div class="c-icon" style="background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);">📸</div>
+            <div class="c-info">
+              <div class="c-label">Instagram</div>
+              <div class="c-val">@linggarsaricatering</div>
+              <div class="c-link">Lihat Instagram →</div>
+            </div>
+          </a>
+          <div class="c-card">
+            <div class="c-icon">🕗</div>
+            <div class="c-info">
+              <div class="c-label">Jam Operasional</div>
+              <div class="c-val">Setiap Hari: 07.00 – 21.00 WIB</div>
+            </div>
+          </div>
+        </div>
+        <div class="social-row">
+          <a href="https://wa.me/6285222673200" target="_blank" class="social-btn wa">📱 WhatsApp</a>
+          <a href="https://www.instagram.com/linggarsaricatering/" target="_blank" class="social-btn ig">📸
+            Instagram</a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="map-placeholder">
+          <div style="font-size:4rem">🗺️</div>
+          <p style="font-weight:700;color:var(--green-dark);font-size:15px;">RM. Linggarsari Ciamis</p>
+          <small style="color:var(--text-muted);font-size:13px;">Jl. RAA Sastrawinata, Kertasari, Ciamis</small>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=-7.306650195168492,108.25329531524218"
+            target="_blank" class="map-btn">📍 Buka di Google Maps</a>
+        </div>
+        <div
+          style="margin-top:24px;background:var(--green-pale);border-radius:16px;padding:24px;border:1.5px solid rgba(45,122,79,0.15);">
+          <h4 style="color:var(--green-dark);font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:12px;">
+            🎉 Catering Untuk Acara Anda</h4>
+          <p style="color:var(--text-muted);font-size:14px;line-height:1.6;margin-bottom:16px;">Kami melayani catering
+            untuk pernikahan, syukuran, ulang tahun, arisan, rapat, dan berbagai acara lainnya.</p>
+          <a href="https://wa.me/6285222673200?text=Halo%20RM.%20Linggarsari,%20saya%20ingin%20konsultasi%20catering%20untuk%20acara%20saya."
+            target="_blank" class="btn-primary" style="display:inline-flex;font-size:14px;">💬 Konsultasi Catering</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">🍽️ RM. Linggarsari</div>
+    <p>Cita Rasa Nusantara dari Hati Untuk Meja Makan Anda</p>
+    <div class="footer-links">
+      <a href="#tentang">Tentang</a>
+      <a href="#menu">Menu</a>
+      <a href="#pesan">Pesan</a>
+      <a href="#kontak">Kontak</a>
+      <a href="https://www.instagram.com/linggarsaricatering/" target="_blank">Instagram</a>
+    </div>
+    <hr class="footer-divider">
+    <p class="copy">© 2026 RM. Linggarsari Ciamis. Jl. RAA Sastrawinata, Kertasari, Ciamis, Jawa Barat.</p>
+  </footer>
+
+  <!-- WA FLOAT -->
+  <a href="https://wa.me/6285222673200" target="_blank" class="wa-float" title="Chat WhatsApp">💬</a>
+
+  <script>
+    // ===== STATUS BUKA / TUTUP OTOMATIS =====
+    function updateStatusRestoran() {
+      const now = new Date();
+      const jam = now.getHours();
+      const menit = now.getMinutes();
+      const totalMenit = jam * 60 + menit;
+      const bukaTotal = 7 * 60;   // 07:00
+      const tutupTotal = 21 * 60;  // 21:00
+
+      const badge = document.getElementById('statusBadge');
+      const text = document.getElementById('statusText');
+
+      if (totalMenit >= bukaTotal && totalMenit < tutupTotal) {
+        badge.classList.remove('tutup');
+        text.textContent = 'Buka Sekarang';
+      } else {
+        badge.classList.add('tutup');
+        // Hitung berapa jam lagi buka
+        let menitLagi;
+        if (totalMenit < bukaTotal) {
+          menitLagi = bukaTotal - totalMenit;
+        } else {
+          menitLagi = (24 * 60 - totalMenit) + bukaTotal;
+        }
+        const jamLagi = Math.floor(menitLagi / 60);
+        const menitSisa = menitLagi % 60;
+        if (jamLagi > 0) {
+          text.textContent = `Tutup · Buka ${jamLagi} jam ${menitSisa > 0 ? menitSisa + ' mnt' : ''} lagi`;
+        } else {
+          text.textContent = `Tutup · Buka ${menitSisa} menit lagi`;
+        }
+      }
+    }
+
+    // Jalankan saat halaman dibuka
+    updateStatusRestoran();
+    // Update setiap 1 menit
+    setInterval(updateStatusRestoran, 60000);
+
+    // ===== FILTER MENU =====
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-card').forEach(c => {
+        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+
+    // ===== QUICK ORDER =====
+    function quickOrder(name) {
+      document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        const ta = document.getElementById('detailPesan');
+        ta.value = (ta.value ? ta.value + '\n' : '') + name + ' - ';
+        ta.focus();
+      }, 600);
+    }
+
+    // ===== KIRIM WA =====
+    function kirimWA() {
+      const nama = document.getElementById('nama').value.trim();
+      const nowa = document.getElementById('nowa').value.trim();
+      const jenis = document.getElementById('jenisPesan').value;
+      const jumlah = document.getElementById('jumlah').value.trim();
+      const detail = document.getElementById('detailPesan').value.trim();
+      const alamat = document.getElementById('alamat').value.trim();
+      if (!nama) { alert('Mohon isi nama lengkap Anda.'); return; }
+      if (!detail) { alert('Mohon isi detail pesanan Anda.'); return; }
+      let msg = `🍽️ *PESANAN BARU – RM. Linggarsari*\n\n`;
+      msg += `👤 *Nama:* ${nama}\n`;
+      if (nowa) msg += `📞 *No. WA:* ${nowa}\n`;
+      if (jenis) msg += `🍽️ *Jenis:* ${jenis}\n`;
+      if (jumlah) msg += `👥 *Porsi:* ${jumlah}\n`;
+      msg += `\n📋 *Detail Pesanan:*\n${detail}\n`;
+      if (alamat) msg += `\n📍 *Alamat:* ${alamat}\n`;
+      msg += `\nTerima kasih! 🙏`;
+      window.open(`https://wa.me/6285222673200?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+
+</html>
